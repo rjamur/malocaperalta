@@ -30,7 +30,7 @@ layout: null
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px 16px;
         }
 
         .container {
@@ -46,19 +46,19 @@ layout: null
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid #1a1a1a;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         h1 {
             font-size: 1.5rem;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-weight: bold;
             letter-spacing: -0.5px;
         }
 
         p.bio {
             font-size: 0.9rem;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
             color: #555;
             font-style: italic;
         }
@@ -76,10 +76,10 @@ layout: null
             background-color: #fff;
             color: #1a1a1a;
             text-decoration: none;
-            border: 1px solid #1a1a1a;
+            border: 1.5px solid #1a1a1a;
             border-radius: 8px;
             font-weight: bold;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
             box-shadow: 4px 4px 0px #1a1a1a;
             position: relative;
         }
@@ -90,11 +90,89 @@ layout: null
             background-color: #f0f0f0;
         }
 
+        /* Card-Botão Ilustrado em Destaque */
+        .btn-historia-card {
+            display: block;
+            text-align: left;
+            text-decoration: none;
+            background-color: #18181b;
+            color: #f4f4f5;
+            border: 2px solid #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 5px 5px 0px #eab308;
+            transition: all 0.18s ease;
+            margin-bottom: 4px;
+        }
+
+        .btn-historia-card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0px #eab308;
+            background-color: #202024;
+        }
+
+        .btn-historia-capa {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 2px solid #1a1a1a;
+        }
+
+        .btn-historia-corpo {
+            padding: 16px 18px 18px;
+        }
+
+        .btn-historia-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #eab308;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .btn-historia-meta span.tempo {
+            color: #a1a1aa;
+            font-weight: normal;
+        }
+
+        .btn-historia-titulo {
+            font-size: 1.15rem;
+            font-weight: bold;
+            line-height: 1.3;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .btn-historia-resumo {
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #d4d4d8;
+            margin-bottom: 14px;
+        }
+
+        .btn-historia-cta {
+            display: inline-block;
+            background-color: #eab308;
+            color: #18181b;
+            font-size: 0.78rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid #1a1a1a;
+        }
+
         /* Estilo Destaque (Preto) */
         .btn.destaque {
             background-color: #1a1a1a;
             color: #fff;
-            border: 1px solid #1a1a1a;
+            border: 1.5px solid #1a1a1a;
             box-shadow: 4px 4px 0px #999;
         }
 
@@ -107,7 +185,7 @@ layout: null
         .btn.alert {
             background-color: #dc2626;
             color: #fff;
-            border: 1px solid #1a1a1a;
+            border: 1.5px solid #1a1a1a;
             box-shadow: 4px 4px 0px #1a1a1a;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -134,8 +212,33 @@ layout: null
         <p class="bio">Aqui a gente fala de verdade, escreve porque precisa e vive porque Ele vive.</p>
 
         <div class="links">
+            <!-- Card Ilustrado em Destaque: História Principal -->
+            <a href="/historias/alice-o-coelho-e-o-castelo-de-tocas/" class="btn-historia-card" data-botao="historia_alice_coelho">
+                <img
+                    src="/assets/img/historias/capa-alice-coelho.jpeg"
+                    onerror="this.onerror=null;this.src='/assets/img/historias/prologo-castelo-de-tocas.jpeg';"
+                    alt="Alice, o Coelho e os porcos-espinhos diante do Castelo de Tocas"
+                    class="btn-historia-capa"
+                >
+                <div class="btn-historia-corpo">
+                    <div class="btn-historia-meta">
+                        <span>🐇 Fábula Ilustrada</span>
+                        <span class="tempo">~12 min</span>
+                    </div>
+                    <div class="btn-historia-titulo">
+                        Alice, o Coelho e o Castelo de Tocas
+                    </div>
+                    <p class="btn-historia-resumo">
+                        Uma história do asfalto sobre fronteiras, trabalho invisível, a memória da infância, a sombra da fissura e a arte de baixar os espinhos no inverno.
+                    </p>
+                    <span class="btn-historia-cta">
+                        Ler história ilustrada &rarr;
+                    </span>
+                </div>
+            </a>
+
             <a href="/historias/" class="btn destaque" data-botao="historias">
-                🐇 Histórias (Fábulas do Castelo de Tocas)
+                📚 Todas as Histórias da Maloca
             </a>
 
             <a href="https://boralutar.com.br" class="btn alert" data-botao="bora_lutar">
