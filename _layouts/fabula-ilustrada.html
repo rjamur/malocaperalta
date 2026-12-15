@@ -1,342 +1,336 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title_part1 }} {{ page.title_highlight }} — Maloca Peralta</title>
-  <meta name="description" content="{{ page.description | default: site.description }}">
+---
+layout: base
+html_class: "scroll-smooth"
+body_class: "antialiased selection:bg-yellow-500/30"
+hide_default_footer: true
+---
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@500;700;900&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@500;700;900&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg-page: #0c0c0e;
+    --bg-surface: #141418;
+    --bg-corte: #18171c;
+    --border-subtle: #27272a;
+    --text-primary: #e4e4e7;
+    --text-muted: #a1a1aa;
+    --accent: #eab308;
+    --accent-soft: rgba(234, 179, 8, 0.14);
+    --story-size: 1.15rem;
+  }
 
-  <style>
-    :root {
-      --bg-page: #0c0c0e;
-      --bg-surface: #141418;
-      --bg-corte: #18171c;
-      --border-subtle: #27272a;
-      --text-primary: #e4e4e7;
-      --text-muted: #a1a1aa;
-      --accent: #eab308;
-      --accent-soft: rgba(234, 179, 8, 0.14);
-      --story-size: 1.15rem;
-    }
+  body.modo-papel {
+    --bg-page: #f6f1e7;
+    --bg-surface: #efe8d8;
+    --bg-corte: #ebe2cf;
+    --border-subtle: #d6cbb5;
+    --text-primary: #29231d;
+    --text-muted: #6b5e50;
+    --accent: #9a5b13;
+    --accent-soft: rgba(154, 91, 19, 0.1);
+  }
 
-    body.modo-papel {
-      --bg-page: #f6f1e7;
-      --bg-surface: #efe8d8;
-      --bg-corte: #ebe2cf;
-      --border-subtle: #d6cbb5;
-      --text-primary: #29231d;
-      --text-muted: #6b5e50;
-      --accent: #9a5b13;
-      --accent-soft: rgba(154, 91, 19, 0.1);
-    }
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: 'Lora', Georgia, serif;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
 
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      font-family: 'Lora', Georgia, serif;
-      transition: background-color 0.35s ease, color 0.35s ease;
-    }
+  .font-ui { font-family: 'Inter', system-ui, sans-serif; }
+  .font-display { font-family: 'Fraunces', Georgia, serif; }
+  .font-tech { font-family: 'JetBrains Mono', monospace; }
 
-    .font-ui { font-family: 'Inter', system-ui, sans-serif; }
-    .font-display { font-family: 'Fraunces', Georgia, serif; }
-    .font-tech { font-family: 'JetBrains Mono', monospace; }
+  /* Barra de progresso */
+  #reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 60;
+    transition: width 0.1s linear;
+  }
 
-    /* Barra de progresso */
-    #reading-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: var(--accent);
-      z-index: 60;
-      transition: width 0.1s linear;
-    }
+  /* Corpo da fábula */
+  .fabula-corpo {
+    font-size: var(--story-size);
+    line-height: 1.88;
+  }
 
-    /* Corpo da fábula */
-    .fabula-corpo {
-      font-size: var(--story-size);
-      line-height: 1.88;
-    }
+  .fabula-corpo p {
+    margin-bottom: 1.55em;
+  }
 
-    .fabula-corpo p {
-      margin-bottom: 1.55em;
-    }
+  /* Capitulação sutil no primeiro parágrafo de cada capítulo */
+  .fabula-corpo p.capitulo-titulo {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.45em;
+    line-height: 1.35;
+    color: var(--accent);
+    margin-top: 2.6em;
+    margin-bottom: 1.2em;
+    padding-bottom: 0.55em;
+    border-bottom: 1px solid var(--border-subtle);
+    letter-spacing: -0.01em;
+  }
 
-    /* Capitulação sutil no primeiro parágrafo de cada capítulo */
-    .fabula-corpo p.capitulo-titulo {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.45em;
-      line-height: 1.35;
-      color: var(--accent);
-      margin-top: 2.6em;
-      margin-bottom: 1.2em;
-      padding-bottom: 0.55em;
-      border-bottom: 1px solid var(--border-subtle);
-      letter-spacing: -0.01em;
-    }
+  .fabula-corpo p.capitulo-titulo:first-child {
+    margin-top: 0.5em;
+  }
 
-    .fabula-corpo p.capitulo-titulo:first-child {
-      margin-top: 0.5em;
-    }
+  .fabula-corpo hr {
+    border: 0;
+    text-align: center;
+    margin: 3.2em 0;
+    height: 1.5em;
+  }
 
-    .fabula-corpo hr {
-      border: 0;
-      text-align: center;
-      margin: 3.2em 0;
-      height: 1.5em;
-    }
+  .fabula-corpo hr::before {
+    content: "✦  ✦  ✦";
+    color: var(--accent);
+    opacity: 0.65;
+    letter-spacing: 0.6em;
+    font-size: 0.85rem;
+  }
 
-    .fabula-corpo hr::before {
-      content: "✦  ✦  ✦";
-      color: var(--accent);
-      opacity: 0.65;
-      letter-spacing: 0.6em;
-      font-size: 0.85rem;
-    }
+  .fabula-corpo ul {
+    margin: 1.5em 0 1.8em 0;
+    padding: 1.25em 1.5em;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.35rem;
+    list-style: none;
+  }
 
-    .fabula-corpo ul {
-      margin: 1.5em 0 1.8em 0;
-      padding: 1.25em 1.5em;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.35rem;
-      list-style: none;
-    }
+  .fabula-corpo ul li {
+    position: relative;
+    padding-left: 1.35em;
+    margin-bottom: 0.65em;
+  }
 
-    .fabula-corpo ul li {
-      position: relative;
-      padding-left: 1.35em;
-      margin-bottom: 0.65em;
-    }
+  .fabula-corpo ul li:last-child {
+    margin-bottom: 0;
+  }
 
-    .fabula-corpo ul li:last-child {
-      margin-bottom: 0;
-    }
+  .fabula-corpo ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
 
-    .fabula-corpo ul li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-    }
+  /* Pranchas ilustradas */
+  .ilustracao-prancha {
+    margin: 2.2em -0.5rem 2.5em -0.5rem;
+    padding: 0.75rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.4rem;
+    box-shadow: 0 14px 35px -15px rgba(0, 0, 0, 0.45);
+  }
 
-    /* Pranchas ilustradas */
+  @media (min-width: 768px) {
     .ilustracao-prancha {
-      margin: 2.2em -0.5rem 2.5em -0.5rem;
-      padding: 0.75rem;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.4rem;
-      box-shadow: 0 14px 35px -15px rgba(0, 0, 0, 0.45);
+      margin-left: -2rem;
+      margin-right: -2rem;
+      padding: 1rem;
     }
+  }
 
-    @media (min-width: 768px) {
-      .ilustracao-prancha {
-        margin-left: -2rem;
-        margin-right: -2rem;
-        padding: 1rem;
+  .ilustracao-prancha img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.25rem;
+  }
+
+  .ilustracao-prancha figcaption {
+    margin-top: 0.75rem;
+    padding: 0 0.25rem;
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* Cortes Documentais */
+  blockquote.corte {
+    margin: 2.4em 0;
+    padding: 1.45em 1.6em;
+    background-color: var(--bg-corte);
+    border-left: 4px solid var(--accent);
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0 0.4rem 0.4rem 0;
+    font-size: 0.92em;
+    line-height: 1.75;
+  }
+
+  blockquote.corte p:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    display: inline-block;
+    padding: 0.35em 0.75em;
+    border-radius: 0.25rem;
+    margin-bottom: 1.1em;
+  }
+
+  blockquote.corte p:last-child {
+    margin-bottom: 0;
+  }
+</style>
+
+<div id="reading-progress"></div>
+
+<!-- Barra superior discreta -->
+<header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-page) 86%, transparent); border-color: var(--border-subtle);">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+    <a href="{{ page.back_link | default: '/' }}" class="font-tech text-xs uppercase tracking-widest flex items-center gap-2 hover:opacity-80 transition-opacity" style="color: var(--text-muted);">
+      <span>←</span>
+      <span>Voltar</span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <span id="tempo-leitura" class="hidden sm:inline font-tech text-[11px] uppercase tracking-wider mr-2" style="color: var(--text-muted);"></span>
+
+      <button type="button" id="btn-font-dec" title="Diminuir letra" class="font-tech text-xs px-2.5 py-1 rounded border transition-colors" style="border-color: var(--border-subtle); color: var(--text-primary);">
+        A-
+      </button>
+      <button type="button" id="btn-font-inc" title="Aumentar letra" class="font-tech text-xs px-2.5 py-1 rounded border transition-colors" style="border-color: var(--border-subtle); color: var(--text-primary);">
+        A+
+      </button>
+      <button type="button" id="btn-tema" title="Alternar modo de leitura" class="font-tech text-xs px-3 py-1 rounded border transition-colors" style="border-color: var(--border-subtle); color: var(--accent);">
+        Modo Papel
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Capa da história -->
+<section class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 pb-8 sm:pt-16 sm:pb-12 border-b" style="border-color: var(--border-subtle);">
+  <div class="font-tech text-xs uppercase tracking-[0.2em] mb-4" style="color: var(--accent);">
+    // Fábula Ilustrada & Cortes Documentais
+  </div>
+
+  <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.15] mb-5">
+    {{ page.title_part1 }}
+    <span class="block sm:inline italic" style="color: var(--accent);">{{ page.title_highlight }}</span>
+  </h1>
+
+  {% if page.description %}
+  <p class="text-base sm:text-lg italic leading-relaxed max-w-2xl" style="color: var(--text-muted);">
+    {{ page.description }}
+  </p>
+  {% endif %}
+</section>
+
+<!-- Conteúdo literário -->
+<main class="max-w-2xl mx-auto px-5 sm:px-6 py-10 sm:py-14">
+  <article id="fabula-conteudo" class="fabula-corpo">
+    {{ content }}
+  </article>
+
+  <!-- Rodapé de encerramento -->
+  <footer class="mt-16 pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4" style="border-color: var(--border-subtle);">
+    <a href="{{ page.back_link | default: '/' }}" class="font-tech text-xs uppercase tracking-widest hover:opacity-80" style="color: var(--accent);">
+      ← Outras histórias da Maloca
+    </a>
+    <a href="#" class="font-tech text-xs uppercase tracking-widest hover:opacity-80" style="color: var(--text-muted);">
+      Voltar ao topo ↑
+    </a>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    const artigo = document.getElementById('fabula-conteudo');
+    const progress = document.getElementById('reading-progress');
+    const tempoEl = document.getElementById('tempo-leitura');
+    const btnTema = document.getElementById('btn-tema');
+    const btnInc = document.getElementById('btn-font-inc');
+    const btnDec = document.getElementById('btn-font-dec');
+
+    // 1. Transformar imagens isoladas em pranchas com legenda
+    artigo.querySelectorAll('p').forEach(p => {
+      const imgs = p.querySelectorAll('img');
+      if (imgs.length === 1 && p.textContent.trim() === '') {
+        const img = imgs[0];
+        const figure = document.createElement('figure');
+        figure.className = 'ilustracao-prancha';
+        img.loading = 'lazy';
+        figure.appendChild(img.cloneNode(true));
+
+        if (img.alt && img.alt.trim() !== '') {
+          const caption = document.createElement('figcaption');
+          caption.textContent = img.alt;
+          figure.appendChild(caption);
+        }
+        p.replaceWith(figure);
+        return;
       }
-    }
 
-    .ilustracao-prancha img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 0.25rem;
-    }
-
-    .ilustracao-prancha figcaption {
-      margin-top: 0.75rem;
-      padding: 0 0.25rem;
-      font-family: 'Lora', Georgia, serif;
-      font-style: italic;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    /* Cortes Documentais */
-    blockquote.corte {
-      margin: 2.4em 0;
-      padding: 1.45em 1.6em;
-      background-color: var(--bg-corte);
-      border-left: 4px solid var(--accent);
-      border-top: 1px solid var(--border-subtle);
-      border-right: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      border-radius: 0 0.4rem 0.4rem 0;
-      font-size: 0.92em;
-      line-height: 1.75;
-    }
-
-    blockquote.corte p:first-child {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      background-color: var(--accent-soft);
-      display: inline-block;
-      padding: 0.35em 0.75em;
-      border-radius: 0.25rem;
-      margin-bottom: 1.1em;
-    }
-
-    blockquote.corte p:last-child {
-      margin-bottom: 0;
-    }
-  </style>
-</head>
-<body class="antialiased selection:bg-yellow-500/30">
-
-  <div id="reading-progress"></div>
-
-  <!-- Barra superior discreta -->
-  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-page) 86%, transparent); border-color: var(--border-subtle);">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <a href="{{ page.back_link | default: '/' }}" class="font-tech text-xs uppercase tracking-widest flex items-center gap-2 hover:opacity-80 transition-opacity" style="color: var(--text-muted);">
-        <span>←</span>
-        <span>Voltar</span>
-      </a>
-
-      <div class="flex items-center gap-2">
-        <span id="tempo-leitura" class="hidden sm:inline font-tech text-[11px] uppercase tracking-wider mr-2" style="color: var(--text-muted);"></span>
-
-        <button type="button" id="btn-font-dec" title="Diminuir letra" class="font-tech text-xs px-2.5 py-1 rounded border transition-colors" style="border-color: var(--border-subtle); color: var(--text-primary);">
-          A-
-        </button>
-        <button type="button" id="btn-font-inc" title="Aumentar letra" class="font-tech text-xs px-2.5 py-1 rounded border transition-colors" style="border-color: var(--border-subtle); color: var(--text-primary);">
-          A+
-        </button>
-        <button type="button" id="btn-tema" title="Alternar modo de leitura" class="font-tech text-xs px-3 py-1 rounded border transition-colors" style="border-color: var(--border-subtle); color: var(--accent);">
-          Modo Papel
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Capa da história -->
-  <section class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 pb-8 sm:pt-16 sm:pb-12 border-b" style="border-color: var(--border-subtle);">
-    <div class="font-tech text-xs uppercase tracking-[0.2em] mb-4" style="color: var(--accent);">
-      // Fábula Ilustrada & Cortes Documentais
-    </div>
-
-    <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.15] mb-5">
-      {{ page.title_part1 }}
-      <span class="block sm:inline italic" style="color: var(--accent);">{{ page.title_highlight }}</span>
-    </h1>
-
-    {% if page.description %}
-    <p class="text-base sm:text-lg italic leading-relaxed max-w-2xl" style="color: var(--text-muted);">
-      {{ page.description }}
-    </p>
-    {% endif %}
-  </section>
-
-  <!-- Conteúdo literário -->
-  <main class="max-w-2xl mx-auto px-5 sm:px-6 py-10 sm:py-14">
-    <article id="fabula-conteudo" class="fabula-corpo">
-      {{ content }}
-    </article>
-
-    <!-- Rodapé de encerramento -->
-    <footer class="mt-16 pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4" style="border-color: var(--border-subtle);">
-      <a href="{{ page.back_link | default: '/' }}" class="font-tech text-xs uppercase tracking-widest hover:opacity-80" style="color: var(--accent);">
-        ← Outras histórias da Maloca
-      </a>
-      <a href="#" class="font-tech text-xs uppercase tracking-widest hover:opacity-80" style="color: var(--text-muted);">
-        Voltar ao topo ↑
-      </a>
-    </footer>
-  </main>
-
-  <script>
-    (function () {
-      const artigo = document.getElementById('fabula-conteudo');
-      const progress = document.getElementById('reading-progress');
-      const tempoEl = document.getElementById('tempo-leitura');
-      const btnTema = document.getElementById('btn-tema');
-      const btnInc = document.getElementById('btn-font-inc');
-      const btnDec = document.getElementById('btn-font-dec');
-
-      // 1. Transformar imagens isoladas em pranchas com legenda
-      artigo.querySelectorAll('p').forEach(p => {
-        const imgs = p.querySelectorAll('img');
-        if (imgs.length === 1 && p.textContent.trim() === '') {
-          const img = imgs[0];
-          const figure = document.createElement('figure');
-          figure.className = 'ilustracao-prancha';
-          img.loading = 'lazy';
-          figure.appendChild(img.cloneNode(true));
-
-          if (img.alt && img.alt.trim() !== '') {
-            const caption = document.createElement('figcaption');
-            caption.textContent = img.alt;
-            figure.appendChild(caption);
-          }
-          p.replaceWith(figure);
-          return;
+      // 2. Destacar títulos de Prólogo, Capítulos e Epílogo
+      const strong = p.querySelector('strong');
+      if (strong && p.childNodes.length === 1) {
+        const txt = strong.textContent.trim();
+        if (/^(Prólogo|Capítulo|Epílogo)/i.test(txt)) {
+          p.classList.add('capitulo-titulo');
         }
+      }
+    });
 
-        // 2. Destacar títulos de Prólogo, Capítulos e Epílogo
-        const strong = p.querySelector('strong');
-        if (strong && p.childNodes.length === 1) {
-          const txt = strong.textContent.trim();
-          if (/^(Prólogo|Capítulo|Epílogo)/i.test(txt)) {
-            p.classList.add('capitulo-titulo');
-          }
-        }
-      });
+    // 3. Calcular tempo de leitura
+    const palavras = artigo.innerText.trim().split(/\s+/).length;
+    const minutos = Math.max(1, Math.ceil(palavras / 200));
+    if (tempoEl) tempoEl.textContent = `~${minutos} min de leitura`;
 
-      // 3. Calcular tempo de leitura
-      const palavras = artigo.innerText.trim().split(/\s+/).length;
-      const minutos = Math.max(1, Math.ceil(palavras / 200));
-      if (tempoEl) tempoEl.textContent = `~${minutos} min de leitura`;
+    // 4. Barra de progresso
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progress.style.width = pct + '%';
+    }, { passive: true });
 
-      // 4. Barra de progresso
-      window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-        progress.style.width = pct + '%';
-      }, { passive: true });
+    // 5. Controle de tamanho de fonte
+    let fontSize = parseFloat(localStorage.getItem('fabula_font_size')) || 1.15;
+    const aplicarFonte = () => {
+      document.documentElement.style.setProperty('--story-size', fontSize.toFixed(2) + 'rem');
+      localStorage.setItem('fabula_font_size', fontSize.toFixed(2));
+    };
+    aplicarFonte();
 
-      // 5. Controle de tamanho de fonte
-      let fontSize = parseFloat(localStorage.getItem('fabula_font_size')) || 1.15;
-      const aplicarFonte = () => {
-        document.documentElement.style.setProperty('--story-size', fontSize.toFixed(2) + 'rem');
-        localStorage.setItem('fabula_font_size', fontSize.toFixed(2));
-      };
-      aplicarFonte();
+    btnInc.addEventListener('click', () => {
+      if (fontSize < 1.45) { fontSize += 0.08; aplicarFonte(); }
+    });
+    btnDec.addEventListener('click', () => {
+      if (fontSize > 0.95) { fontSize -= 0.08; aplicarFonte(); }
+    });
 
-      btnInc.addEventListener('click', () => {
-        if (fontSize < 1.45) { fontSize += 0.08; aplicarFonte(); }
-      });
-      btnDec.addEventListener('click', () => {
-        if (fontSize > 0.95) { fontSize -= 0.08; aplicarFonte(); }
-      });
+    // 6. Alternar Modo Papel / Modo Noite
+    const aplicarTema = (papel) => {
+      document.body.classList.toggle('modo-papel', papel);
+      btnTema.textContent = papel ? 'Modo Noite' : 'Modo Papel';
+      localStorage.setItem('fabula_modo_papel', papel ? '1' : '0');
+    };
+    aplicarTema(localStorage.getItem('fabula_modo_papel') === '1');
 
-      // 6. Alternar Modo Papel / Modo Noite
-      const aplicarTema = (papel) => {
-        document.body.classList.toggle('modo-papel', papel);
-        btnTema.textContent = papel ? 'Modo Noite' : 'Modo Papel';
-        localStorage.setItem('fabula_modo_papel', papel ? '1' : '0');
-      };
-      aplicarTema(localStorage.getItem('fabula_modo_papel') === '1');
-
-      btnTema.addEventListener('click', () => {
-        aplicarTema(!document.body.classList.contains('modo-papel'));
-      });
-    })();
-  </script>
-</body>
-</html>
+    btnTema.addEventListener('click', () => {
+      aplicarTema(!document.body.classList.contains('modo-papel'));
+    });
+  })();
+</script>

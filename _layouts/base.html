@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="{{ page.html_class | default: layout.html_class }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include analytics.html %}
+
+    {% capture page_title %}
+      {%- if page.title -%}
+        {{ page.title }}
+      {%- elsif page.title_part1 -%}
+        {{ page.title_part1 }} {{ page.title_highlight }} — Maloca Peralta
+      {%- else -%}
+        {{ site.title | default: "Maloca Peralta" }}
+      {%- endif -%}
+    {% endcapture %}
+    <title>{{ page_title | strip }}</title>
+
+    <meta name="description" content="{{ page.description | default: site.description | default: 'Aqui a gente fala de verdade, escreve porque precisa e vive porque Ele vive.' }}">
+    <meta property="og:type" content="{{ page.og_type | default: 'website' }}">
+    <meta property="og:title" content="{{ page_title | strip }}">
+    <meta property="og:description" content="{{ page.description | default: 'Aqui a gente fala de verdade, escreve porque precisa e vive porque Ele vive.' }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ page.image | default: '/assets/img/og-maloca.jpg' | absolute_url }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ page.image | default: '/assets/img/og-maloca.jpg' | absolute_url }}">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f4f4f4;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        footer.site-footer {
+            margin-top: 40px;
+            font-size: 0.75rem;
+            color: #888;
+            text-align: center;
+        }
+    </style>
+
+    {{ layout.extra_head }}
+    {{ page.extra_head }}
+</head>
+<body class="{{ page.body_class | default: layout.body_class }}">
+
+    {{ content }}
+
+    {% unless page.hide_default_footer or layout.hide_default_footer %}
+    <footer class="site-footer">
+        © {{ 'now' | date: "%Y" }} Maloca Peralta. Autonomia e Poesia.
+    </footer>
+    {% endunless %}
+
+    {{ layout.extra_scripts }}
+    {{ page.extra_scripts }}
+</body>
+</html>

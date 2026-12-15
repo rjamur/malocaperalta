@@ -1,23 +1,17 @@
 ---
-layout: default
+layout: base
 ---
-
 <style>
   body {
     background-color: #0d0d0d;
     color: #f0f0f0;
   }
 
-  .topbar {
-    border-bottom: 2px solid #f0f0f0;
-  }
-
-  .topbar a {
-    color: #f0f0f0;
-  }
-
-  .topbar nav a[href*="boralutar"] {
-    color: #f87171 !important;
+  .story-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 36px 20px 10px;
   }
 
   .tag {
@@ -31,8 +25,12 @@ layout: default
   }
 
   .story-header a.voltar {
+    display: inline-block;
     text-decoration: none;
     color: #a3a3a3;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 8px;
   }
 
   .story-header a.voltar:hover {
@@ -55,16 +53,12 @@ layout: default
   .story-body p {
     margin-bottom: 18px;
     font-size: 1rem;
+    line-height: 1.75;
     color: #e6e6e6;
   }
 
-  .story-body strong {
-    color: #ffffff;
-  }
-
-  .story-body em {
-    color: #d4d4d4;
-  }
+  .story-body strong { color: #ffffff; }
+  .story-body em { color: #d4d4d4; }
 
   .story-body a {
     color: #f87171;
@@ -101,7 +95,11 @@ layout: default
   }
 
   .ponte-box .tag {
+    display: inline-block;
     color: #f87171;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 6px;
   }
 
   .ponte-links {
@@ -128,30 +126,17 @@ layout: default
     border-color: #dc2626;
   }
 
-  .ponte-links a.vermelho:hover {
-    background: #b91c1c;
-  }
+  .ponte-links a.vermelho:hover { background: #b91c1c; }
 
   .ponte-links a.claro {
     background: #ffffff;
     color: #0d0d0d;
   }
 
-  .ponte-links a.claro:hover {
-    background: #d4d4d4;
-  }
-
-  footer {
-    border-top: 1px solid #333;
-    color: #888;
-  }
-
-  footer a {
-    color: #e6e6e6;
-  }
+  .ponte-links a.claro:hover { background: #d4d4d4; }
 </style>
 
-<article>
+<article class="story-container">
   <header class="story-header">
     <a href="/historias/" class="tag voltar">← Voltar para todas as histórias</a>
     <h1>{{ page.title }}</h1>
@@ -159,7 +144,7 @@ layout: default
       <p class="story-subtitle">{{ page.subtitle }}</p>
     {% endif %}
     {% if page.date %}
-      <time class="tag" style="margin-top:8px;">{{ page.date | date: "%d/%m/%Y" }}</time>
+      <time class="tag" style="display:inline-block; margin-top:8px;">{{ page.date | date: "%d/%m/%Y" }}</time>
     {% endif %}
   </header>
 

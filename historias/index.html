@@ -1,29 +1,61 @@
 ---
-layout: default
-title: "Histórias"
+layout: historias
+title: "Histórias | Maloca Peralta"
+description: "Verdades ditas brincando — literatura viva nascida do asfalto e da ocupação."
 ---
-
-<section>
-  <header style="margin-bottom:28px;">
-    <span class="tag">// Fábulas · O Coelho, Alice e o Castelo de Tocas</span>
-    <h1 style="font-size:1.8rem; margin-bottom:8px;">Histórias da Floresta</h1>
-    <p style="color:#555; font-style:italic; font-size:0.92rem;">
+<div class="max-w-4xl mx-auto">
+  <header class="mb-12 border-b border-zinc-800 pb-8">
+    <div class="font-tech text-xs text-red-500 uppercase tracking-[0.2em] mb-3">
+      // Fábulas · O Coelho, Alice e o Castelo de Tocas
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase mb-4">
+      Histórias da Floresta
+    </h1>
+    <p class="text-zinc-400 italic text-base sm:text-lg max-w-2xl">
       Verdades ditas brincando — literatura viva nascida do asfalto e da ocupação.
     </p>
   </header>
 
   {% assign lista = site.historias | sort: "date" | reverse %}
-  <div style="display:flex; flex-direction:column; gap:16px;">
+  <div class="divide-y divide-zinc-800/80 border-t border-b border-zinc-800/80">
     {% for item in lista %}
-      <a href="{{ item.url }}" class="card">
-        {% if item.date %}
-          <span class="tag">{{ item.date | date: "%d/%m/%Y" }}</span>
-        {% endif %}
-        <strong style="font-size:1.15rem; display:block; margin-bottom:4px;">{{ item.title }}</strong>
-        {% if item.subtitle %}
-          <span style="font-size:0.88rem; color:#555;">{{ item.subtitle }}</span>
+      {% capture item_titulo %}
+        {%- if item.title -%}
+          {{ item.title }}
+        {%- elsif item.title_part1 -%}
+          {{ item.title_part1 }} {{ item.title_highlight }}
+        {%- else -%}
+          {{ item.slug | replace: "-", " " | capitalize }}
+        {%- endif -%}
+      {% endcapture %}
+      {% assign resumo = item.subtitle | default: item.description %}
+
+      <a href="{{ item.url | relative_url }}" class="dossier-row block py-6 px-3 group">
+        <div class="flex flex-wrap items-center gap-3 font-tech text-xs text-zinc-500 mb-2">
+          {% if item.date %}
+            <span>{{ item.date | date: "%d/%m/%Y" }}</span>
+          {% endif %}
+          {% if item.layout == "fabula-ilustrada" %}
+            <span class="px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 uppercase tracking-wider">
+              🐇 Fábula Ilustrada
+            </span>
+          {% elsif item.layout == "floresta" %}
+            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 uppercase tracking-wider">
+              🌲 Livro / Floresta
+            </span>
+          {% endif %}
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-zinc-100 group-hover:text-white transition-colors mb-1.5">
+          {{ item_titulo | strip }}
+        </h2>
+
+        {% if resumo %}
+          <p class="text-sm sm:text-base text-zinc-400 line-clamp-2 leading-relaxed">
+            {{ resumo }}
+          </p>
         {% endif %}
       </a>
     {% endfor %}
   </div>
-</section>
+</div>

@@ -5,6 +5,7 @@ title_highlight: "Castelo de Tocas"
 back_link: "/historias/"
 permalink: /historias/alice-o-coelho-e-o-castelo-de-tocas/
 description: "Uma fábula do asfalto sobre fronteiras, trabalho invisível, trauma, dependência química e a arte de baixar os espinhos para amar sem se ferir."
+image: "/assets/img/historias/capa-alice-coelho.jpeg"
 date: 2026-12-14 09:25:30
 
 ---
