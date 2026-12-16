@@ -1,0 +1,125 @@
+---
+layout: fabula-ilustrada
+---
+<style>
+  /* Estilo para código inline dentro da fábula (respeita Modo Noite e Modo Papel) */
+  .fabula-corpo code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84em;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent);
+    padding: 0.12em 0.42em;
+    border-radius: 0.25rem;
+  }
+
+  /* Quadro interativo do Teste de 3 Segundos */
+  .quadro-teste {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--accent);
+    border-radius: 0.4rem;
+  }
+
+  .quadro-teste table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-top: 1rem;
+  }
+
+  .quadro-teste th,
+  .quadro-teste td {
+    text-align: left;
+    padding: 0.7rem 0.65rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  .quadro-teste th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+</style>
+
+{{ content }}
+
+<!-- Cartão de Bolso: Manual de Sobrevivência do Asfalto -->
+<aside class="quadro-teste" aria-label="Teste de 3 segundos: Apofenia versus Epifania">
+  <div class="font-tech text-xs uppercase tracking-[0.18em] mb-2" style="color: var(--accent);">
+    // Cartão de Bolso — Manual do Asfalto
+  </div>
+  <h2 class="font-display text-xl sm:text-2xl font-semibold mb-1" style="color: var(--text-primary);">
+    O Teste de 3 Segundos: Apofenia ou Epifania?
+  </h2>
+  <p class="text-sm italic mb-4" style="color: var(--text-muted);">
+    Bateu o pensamento no meio do dia? Roda o ping rápido antes de assinar embaixo:
+  </p>
+
+  <div class="overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Segundo</th>
+          <th>Apofenia (Ruído)</th>
+          <th>Epifania (Luz)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="font-tech text-xs" style="color: var(--accent);">1. Peito</td>
+          <td>Encolhe, aperta, trava a mandíbula</td>
+          <td>Expande, dá alívio, solta o ombro</td>
+        </tr>
+        <tr>
+          <td class="font-tech text-xs" style="color: var(--accent);">2. Gravidade</td>
+          <td>Roteiro mirabolante contra você</td>
+          <td>Fato simples (a pia é lisa)</td>
+        </tr>
+        <tr>
+          <td class="font-tech text-xs" style="color: var(--accent);">3. Pedágio</td>
+          <td>Cobra culpa e fiança emocional</td>
+          <td>É de graça; te devolve o chão</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-5 pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+    <span class="font-tech text-xs" style="color: var(--text-muted);">
+      Commit do dia no quadro branco:
+    </span>
+    <button type="button" id="btn-bezinho"
+      class="font-tech text-xs uppercase tracking-widest px-3.5 py-2 rounded border transition-all cursor-pointer"
+      style="border-color: var(--accent); color: var(--accent); background-color: var(--accent-soft);">
+      [ ] Marcar bezinho (b) de hoje
+    </button>
+  </div>
+</aside>
+
+<script>
+  (function () {
+    const btn = document.getElementById('btn-bezinho');
+    if (!btn) return;
+    const hoje = new Date().toISOString().slice(0, 10);
+    const chave = 'coelho_bezinho_' + hoje;
+
+    const atualizar = (marcado) => {
+      btn.textContent = marcado
+        ? '[ b ] Bezinho marcado hoje — 300 mg OK'
+        : '[ ] Marcar bezinho (b) de hoje';
+    };
+
+    atualizar(localStorage.getItem(chave) === '1');
+    btn.addEventListener('click', () => {
+      const novoEstado = localStorage.getItem(chave) !== '1';
+      localStorage.setItem(chave, novoEstado ? '1' : '0');
+      atualizar(novoEstado);
+    });
+  })();
+</script>
